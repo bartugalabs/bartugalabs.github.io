@@ -6,7 +6,9 @@ AI agent security and geointelligence). Live at https://bartuga.com.
 ## Stack
 
 - Astro 7 static site, TypeScript strict, no UI framework, no database, no SSR.
-- Pages: `/` (single landing page), `/privacy-policy`, `/404`.
+- Pages: `/` (single landing page), `/careers`, `/privacy-policy`, `/404`.
+- `/careers` is a standalone page in `src/pages/careers.astro`; its copy and
+  the `positions` list live in `site.careers` in `src/data/site.ts`.
 - Deployed to GitHub Pages by `.github/workflows/deploy.yml` on push to `main`.
   Node is pinned in `.node-version`; no manual deploy step.
 

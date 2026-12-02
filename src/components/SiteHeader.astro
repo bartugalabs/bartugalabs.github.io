@@ -3,7 +3,7 @@ import Brand from './Brand.astro';
 import { site } from '../data/site';
 
 const isHome = Astro.url.pathname === '/';
-const sectionHref = (href: string) => (isHome ? href : `/${href}`);
+const sectionHref = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);
 ---
 
 <header class="site-header">
@@ -77,7 +77,7 @@ const sectionHref = (href: string) => (isHome ? href : `/${href}`);
 			}
 		});
 
-		window.matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
+		window.matchMedia('(min-width: 961px)').addEventListener('change', (event) => {
 			if (event.matches) setOpen(false);
 		});
 	}

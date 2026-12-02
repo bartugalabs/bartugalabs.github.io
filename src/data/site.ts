@@ -13,6 +13,14 @@ export interface Step {
   description: string;
 }
 
+export interface Position {
+  title: string;
+  location: string;
+  type: string;
+  summary: string;
+  href: string;
+}
+
 export interface ContactDetail {
   label: string;
   value: string;
@@ -55,6 +63,9 @@ export interface Principle {
 }
 
 const githubUrl = 'https://github.com/bartugalabs';
+
+// Add entries here to populate the careers page; no component changes needed.
+const openPositions: Position[] = [];
 
 export const site = {
   name: 'Bartuga',
@@ -99,6 +110,7 @@ export const site = {
     { label: 'Pentesting', href: '#pentesting' },
     { label: 'Geointelligence', href: '#geointelligence' },
     { label: 'Agent Security', href: '#agent-security' },
+    { label: 'Careers', href: '/careers' },
     { label: 'Contact', href: '#contact' },
   ] satisfies NavItem[],
 
@@ -250,6 +262,45 @@ export const site = {
       'Hard limits on agent spend',
     ],
     cta: 'Scope an assessment',
+  },
+
+  careers: {
+    eyebrow: 'Careers',
+    title: 'Small team, high trust',
+    lead: 'We keep the team deliberately small. Less process, more ownership, and direct access to the work and the people it affects.',
+    policies: [
+      {
+        title: 'Skill and curiosity over years of experience',
+        description:
+          'We hire for what you can do and how you think, not how long you have been doing it.',
+      },
+      {
+        title: 'Remote first',
+        description:
+          'Work from wherever you are effective. We meet on-site when the problem needs hands, eyes or a whiteboard.',
+      },
+      {
+        title: 'International and cosmopolitan',
+        description:
+          'We hire from multiple countries, so the team spans borders, languages and perspectives.',
+      },
+      {
+        title: 'Unlimited vacation',
+        description:
+          'Nobody tracks how much vacation you take. What matters is that you deliver what was promised.',
+      },
+    ] satisfies Step[],
+    openings: {
+      eyebrow: 'Open positions',
+      title: 'Current openings',
+      lead: 'When a role opens, it is listed here with the scope, location and how to apply.',
+      emptyTitle: 'No open positions right now.',
+      emptyBody:
+        'We are not hiring for a specific role today, but we read every speculative application. Tell us what you are good at, what you want to work on, and include a CV or a link to work you are proud of.',
+      applyLabel: 'Send a speculative application',
+      applyHref: 'mailto:careers@bartuga.com?subject=Speculative%20application',
+    },
+    positions: openPositions,
   },
 
   contact: {
