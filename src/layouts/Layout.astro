@@ -29,7 +29,7 @@ const { company } = site;
 const logoUrl = new URL('/icon-512.png', site.url);
 const isHome = Astro.url.pathname === '/';
 
-const graph = [
+const graph: Record<string, unknown>[] = [
 	{
 		'@type': 'Organization',
 		'@id': `${site.url}#organization`,

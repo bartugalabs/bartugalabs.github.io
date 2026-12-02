@@ -1,0 +1,116 @@
+---
+import SectionHeading from '../components/SectionHeading.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { site } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+
+const { careers } = site;
+const { openings, policies, positions } = careers;
+
+const breadcrumbList = {
+	'@type': 'BreadcrumbList',
+	'@id': `${site.url}/careers/#breadcrumb`,
+	itemListElement: [
+		{
+			'@type': 'ListItem',
+			position: 1,
+			name: 'Home',
+			item: site.url,
+		},
+		{
+			'@type': 'ListItem',
+			position: 2,
+			name: 'Careers',
+			item: `${site.url}/careers/`,
+		},
+	],
+};
+---
+
+<Layout
+	title={`Careers — ${site.name}`}
+	description={`Work at ${site.name}: a remote-first, international team that hires on skill and curiosity. See open positions or send a speculative application.`}
+	jsonLd={breadcrumbList}
+>
+	<SiteHeader />
+
+	<main id="main" tabindex="-1">
+		<section class="section careers-hero" aria-labelledby="careers-title">
+			<div class="container">
+				<div class="careers-hero-inner">
+					<p class="eyebrow">{careers.eyebrow}</p>
+					<h1 id="careers-title">{careers.title}</h1>
+					<p class="lead">{careers.lead}</p>
+
+					<dl class="careers-policies">
+						{
+							policies.map((item, index) => (
+								<div class="careers-policy" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+									<span class="careers-policy-index" aria-hidden="true">
+										{String(index + 1).padStart(2, '0')}
+									</span>
+									<div class="careers-policy-body">
+										<dt>{item.title}</dt>
+										<dd>{item.description}</dd>
+									</div>
+								</div>
+							))
+						}
+					</dl>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="openings" aria-labelledby="openings-title" tabindex="-1">
+			<div class="container">
+				<SectionHeading
+					id="openings-title"
+					eyebrow={openings.eyebrow}
+					title={openings.title}
+					lead={openings.lead}
+				/>
+
+				{
+					positions.length > 0 ? (
+						<ul class="grid positions-grid">
+							{positions.map((position, index) => (
+								<li class="card" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+									<h3>{position.title}</h3>
+									<p>{position.summary}</p>
+									<p class="position-meta">
+										{position.location} · {position.type}
+									</p>
+									<p class="link-row">
+										<a href={position.href}>
+											Apply <span aria-hidden="true">→</span>
+										</a>
+									</p>
+								</li>
+							))}
+						</ul>
+					) : (
+						<div class="card openings-empty" data-reveal>
+							<h3>{openings.emptyTitle}</h3>
+							<p>{openings.emptyBody}</p>
+							<a class="button-primary openings-cta" href={openings.applyHref}>
+								{openings.applyLabel}
+								<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+									<path
+										d="M3 8h10M9 4l4 4-4 4"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</a>
+						</div>
+					)
+				}
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</Layout>
