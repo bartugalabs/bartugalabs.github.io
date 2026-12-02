@@ -5,7 +5,8 @@ import SiteHeader from '../components/SiteHeader.astro';
 import { site } from '../data/site';
 
 const { company, privacy } = site;
-const noticeDaysLabel = `${privacy.noticeDays} ${privacy.noticeDays === 1 ? 'day' : 'days'}`;
+const noticeDays: number = privacy.noticeDays;
+const noticeDaysLabel = `${noticeDays} ${noticeDays === 1 ? 'day' : 'days'}`;
 const lastUpdated = new Date(`${privacy.lastUpdated}T00:00:00Z`);
 const lastUpdatedLabel = new Intl.DateTimeFormat('en-GB', {
 	day: 'numeric',

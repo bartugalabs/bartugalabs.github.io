@@ -7,17 +7,21 @@ AI agent security and geointelligence). Live at https://bartuga.com.
 
 - Astro 7 static site, TypeScript strict, no UI framework, no database, no SSR.
 - Pages: `/` (single landing page), `/careers`, `/privacy-policy`, `/404`.
+  `/version.json` is a static deployment metadata endpoint.
 - `/careers` is a standalone page in `src/pages/careers.astro`; its copy and
   the `positions` list live in `site.careers` in `src/data/site.ts`.
-- Deployed to GitHub Pages by `.github/workflows/deploy.yml` on push to `main`.
+- Pushes to `main` only run the `Validate` workflow. Production is deployed to
+  GitHub Pages by `.github/workflows/deploy.yml` when a `vMAJOR.MINOR.PATCH`
+  tag is pushed, or manually for a rollback. Tags must match `package.json`.
   Node is pinned in `.node-version`; no manual deploy step.
 
 ## Commands
 
 ```sh
-npm install
+npm ci
 npm run dev          # or: astro dev --background
 astro dev status     # also: astro dev logs, astro dev stop
+npm run check        # astro check
 npm run build
 npm run preview
 ```
@@ -60,8 +64,9 @@ node scripts/generate-images.mjs       # og-image.png, apple-touch-icon.png
 4. Render it in `src/pages/index.astro` in the intended order.
 5. If the service offering changes, update `site.description`, the homepage
    `ItemList` JSON-LD and `knowsAbout` in `Layout.astro`.
-6. Run `npm run build` and check: header at 861–1000px, mobile menu, anchor
-   offset under the sticky header, and reduced-motion behaviour.
+6. Run `npm run check && npm run build` and check: header at 961–1000px,
+   mobile menu, anchor offset under the sticky header, and reduced-motion
+   behaviour.
 
 ## Conventions
 
@@ -79,6 +84,7 @@ node scripts/generate-images.mjs       # og-image.png, apple-touch-icon.png
 
 ## Documentation
 
+- [docs/RELEASING.md](docs/RELEASING.md)
 - https://docs.astro.build/en/guides/routing/
 - https://docs.astro.build/en/basics/astro-components/
 - https://docs.astro.build/en/guides/styling/
